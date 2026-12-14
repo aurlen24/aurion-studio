@@ -13,7 +13,7 @@ if(!html.includes(tag) || !model.includes('export {quote,validContact,casesData}
 await mkdir(out, {recursive:true})
 await cp(join(src,'public'),out, {recursive:true})
 const page = html.replace(tag,()=>'<script>'+model.replace('export {quote,validContact,casesData}','')+'</script>')
-const telegram = await readFile(join(root,'pages/telegram.js'),'utf8')
+const telegram = await readFile(join(root,'scripts/telegram.js'),'utf8')
 const preview = '<script>'+telegram+'</script>'
 await writeFile(join(out,'index.html'),page.replace('</body>',()=>preview+'</body>'))
 await writeFile(join(out,'.nojekyll'),'')
